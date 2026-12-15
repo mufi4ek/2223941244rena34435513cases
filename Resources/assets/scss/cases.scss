@@ -1,0 +1,45 @@
+.rc { padding-block: 1.5rem 3rem; }
+.rc-bar, .rc-bar nav, .rc-feed { display: flex; gap: .75rem; }
+.rc-bar { flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.rc-bar nav { flex-wrap: wrap; }
+.rc-bar nav a, .rc-pill { padding: .65rem 1rem; border-radius: .6rem; background: var(--transp-05, #ffffff15); }
+.rc-pill { display: inline-block; border: 0; background: #79e0b5; color: #102820; font-weight: 700; cursor: pointer; }
+.rc-feed { overflow-x: auto; padding-block: .5rem 1rem; }
+.rc-feed div { flex: 0 0 10rem; padding: .8rem; background: var(--transp-05, #ffffff15); border-radius: .8rem; }
+.rc small { display: block; opacity: .75; }
+.rc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: .8rem; }
+.rc-card, .rc-hero { border-radius: 1rem; padding: 1rem; text-align: center; background: var(--transp-05, #ffffff15); }
+.rc-card { color: inherit; display: grid; gap: .55rem; justify-items: center; }
+.rc-card h2 { font-size: 1rem; margin: 0; }
+.rc-hero { margin-block: 1rem 1.5rem; }
+.rc-art, .rc-token { display: block; font-size: 4rem; line-height: 1.4; color: #79e0b5; }
+.rc-token { font-size: 2rem; }
+.rc-cover { width: 100%; max-width: 12rem; height: 8rem; object-fit: contain; }
+.rc-prize { width: 4rem; height: 4rem; object-fit: contain; }
+.rc-categories { display: flex; flex-wrap: wrap; gap: .55rem; margin-block: .75rem 1rem; }
+.rc-categories a { border-radius: .6rem; padding: .55rem .8rem; background: var(--transp-05, #ffffff15); }
+.rc-categories a[aria-current] { background: #79e0b5; color: #102820; }
+.rc-reveal { position: fixed; inset: 0; z-index: 10000; display: grid; align-content: center; justify-items: center; gap: 1rem; background: #101417; color: #fff; }
+.rc-close { position: absolute; top: 1rem; right: 1rem; }
+.rc-window { width: min(92vw, 48rem); overflow: hidden; position: relative; }
+.rc-window::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 2px; background: #79e0b5; }
+.rc-track { position: relative; left: 50%; display: flex; transform: translateX(-1250px); animation: rc-roll 2.4s cubic-bezier(.12,.67,.22,1) both; }
+.rc-track span { flex: 0 0 100px; box-sizing: border-box; display: grid; place-items: center; min-height: 6rem; padding: .35rem; text-align: center; border: 3px solid #101417; background: #222f35; border-radius: .7rem; overflow-wrap: anywhere; }
+.rc-result { animation: rc-result .2s 2.4s both; }
+@keyframes rc-roll { from { transform: translateX(-50px); } to { transform: translateX(-1250px); } }
+@keyframes rc-result { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rc-track, .rc-result { animation: none; } }
+.rc-showcase { display:grid; grid-template-columns:minmax(150px,35%) 1fr; gap:2rem; align-items:center; margin:1.4rem 0; padding:clamp(1rem,4vw,4rem); border-radius:24px; border:1px solid #ffffff12; background:radial-gradient(ellipse at 15% 90%,color-mix(in srgb,var(--tone) 25%,transparent),transparent 60%),#161719; overflow-wrap:anywhere }
+.rc-showcase h1 { font-size:clamp(1.6rem,4vw,3rem); line-height:1.12; margin:.4rem 0 1rem }
+.rc-main-art { width:100%; max-height:290px; object-fit:contain; filter:drop-shadow(0 14px 18px #0006) }
+.rc-items { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,158px),1fr)); gap:12px; padding:0; margin:1rem 0; list-style:none }
+.rc-items > * { display:grid; position:relative; justify-items:center; align-content:center; text-align:center; gap:.55rem; padding:1.6rem .8rem; background:linear-gradient(155deg,#262831,#17181b); border-radius:16px; border:1px solid #ffffff0f; overflow-wrap:anywhere; min-width:0 }
+.rc-items input { position:absolute; top:14px; right:14px; accent-color:#79e0b5 }
+.rc-items label:has(input) { cursor:pointer }
+.rc-items label:has(input:checked),.rc-items label:focus-within { background:linear-gradient(145deg,#183e37,#17181b); border-color:#79e0b5 }
+.rc-choice .rc-pill { margin:0 auto 1.4rem; display:block }
+.rc-kept { display:grid; gap:.5rem; margin-top:1rem; color:var(--tone) }
+.rc-kept strong { font-size:1.6rem }
+.rc-kept a,.rc-kept small { color:#eee }
+@media(prefers-reduced-motion:no-preference){.rc-arrived { animation:rc-enter .45s ease-out } @keyframes rc-enter { from { opacity:0; transform:translateY(12px) } }}
+@media(max-width:620px){.rc-showcase { grid-template-columns:1fr; text-align:center; gap:1rem }.rc-main-art { max-height:180px }.rc-items { grid-template-columns:repeat(2,minmax(0,1fr)) }}

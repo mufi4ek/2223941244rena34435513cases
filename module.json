@@ -1,0 +1,18 @@
+{
+  "name": "RenaCases",
+  "version": "0.1.0",
+  "description": "RENA cases and reward delivery",
+  "category": "game",
+  "settings": "/admin/renacases",
+  "permissions": [
+    { "name": "admin.renacases", "desc": "Manage RENA cases", "group": "renacases" },
+    { "name": "renacases.open", "desc": "Open published RENA cases", "group": "renacases" }
+  ],
+  "providers": ["Flute\\Modules\\RenaCases\\Providers\\RenaCasesProvider"],
+  "dependencies": {
+    "php": ">=8.2",
+    "flute": "^2.0",
+    "modules": {},
+    "suggests": { "RenaRewards": "*", "GiveCore": ">=3.0.0" }
+  }
+}

@@ -1,0 +1,565 @@
+.cases-games {
+    gap: calc(var(--spacing) * 5);
+
+    &__nav {
+        justify-self: start;
+
+        a {
+            gap: calc(var(--spacing) * 1.5);
+        }
+
+        a[aria-current='page'] {
+            background: var(--surface);
+            color: var(--foreground);
+        }
+    }
+
+    &__off {
+        display: grid;
+        justify-items: center;
+        gap: calc(var(--spacing) * 3);
+        min-height: 50vh;
+        align-content: center;
+        padding: calc(var(--spacing) * 10) calc(var(--spacing) * 4);
+        border-radius: calc(var(--radius) * 2);
+        background: var(--surface);
+        text-align: center;
+
+        h1,
+        p {
+            margin: 0;
+        }
+
+        p {
+            max-width: 48ch;
+            color: var(--muted);
+        }
+    }
+}
+
+.cg-board {
+    display: grid;
+    gap: calc(var(--spacing) * 5);
+    min-width: 0;
+
+    &__head {
+        display: grid;
+        gap: calc(var(--spacing) * 1.5);
+
+        h1 {
+            margin: 0;
+        }
+
+        p {
+            margin: 0;
+            max-width: 70ch;
+        }
+    }
+}
+
+.cg-go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+}
+
+.cg-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    min-width: 0;
+    padding: calc(var(--spacing) * 2);
+    border-radius: var(--radius);
+    background: var(--cs-line);
+    cursor: pointer;
+    transition: background-color var(--motion-duration-base) var(--motion-ease-standard);
+
+    &:hover {
+        background: var(--cs-line-up);
+    }
+
+    input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    &:has(input:checked) {
+        background: color-mix(in oklab, var(--accent) 14%, var(--cs-line));
+        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 60%, transparent);
+    }
+
+    &:has(input:focus-visible) {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+    }
+
+    &--off {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    &__body {
+        display: grid;
+        flex: 1;
+        min-width: 0;
+    }
+
+    &__title {
+        overflow: hidden;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--spacing) * 2);
+        color: var(--muted);
+        font-size: 0.8125rem;
+    }
+
+    &__worth {
+        color: var(--foreground);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__chance {
+        flex: none;
+        padding: 2px calc(var(--spacing) * 2);
+        border-radius: var(--radius-full, 999px);
+        background: var(--cs-chip);
+        font-size: 0.8125rem;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.cg-pick {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: calc(var(--spacing) * 4);
+
+    &__col {
+        align-content: start;
+        max-height: 34rem;
+        overflow-y: auto;
+        gap: calc(var(--spacing) * 2);
+    }
+}
+
+.cg-duel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: calc(var(--spacing) * 6);
+    padding: calc(var(--spacing) * 6);
+    border-radius: calc(var(--radius) * 2);
+    background: linear-gradient(110deg, var(--cs-sheet), color-mix(in oklab, var(--accent) 6%, var(--cs-sheet)));
+
+    &__side {
+        display: grid;
+        justify-items: center;
+        gap: calc(var(--spacing) * 2);
+        min-width: 0;
+        text-align: center;
+
+        .cases-label {
+            width: 100%;
+        }
+
+        .cases-thumb {
+            width: 8rem;
+            height: 6rem;
+            font-size: 2.5rem;
+        }
+    }
+
+    &__name {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    &__worth {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__empty {
+        display: grid;
+        place-items: center;
+        gap: calc(var(--spacing) * 2);
+        width: 8rem;
+        height: 6rem;
+        border-radius: var(--radius);
+        background: var(--cs-chip);
+        color: var(--muted);
+        font-size: 0.8125rem;
+    }
+}
+
+.cg-dial {
+    --size: 9.5rem;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background:
+        radial-gradient(closest-side, var(--cs-sheet) 80%, transparent 81%),
+        conic-gradient(var(--accent) calc(var(--chance, 0) * 1%), var(--cs-chip) 0);
+
+    &__value {
+        font-size: 1.75rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__label {
+        color: var(--muted);
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+    }
+}
+
+.cg-outcome {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 4);
+    padding: calc(var(--spacing) * 4) calc(var(--spacing) * 5);
+    border-radius: calc(var(--radius) * 2);
+    background: color-mix(in oklab, var(--danger) 12%, var(--cs-sheet));
+    font-size: 1.5rem;
+
+    &[data-won='1'] {
+        background: color-mix(in oklab, var(--success) 14%, var(--cs-sheet));
+    }
+
+    &__text {
+        display: grid;
+        flex: 1;
+        gap: 2px;
+        font-size: 0.9375rem;
+
+        span {
+            color: var(--muted);
+        }
+    }
+}
+
+.cg-recent ul {
+    display: grid;
+    gap: 2px;
+    margin: calc(var(--spacing) * 2) 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto auto;
+        gap: calc(var(--spacing) * 3);
+        padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+        border-radius: var(--radius);
+        background: var(--cs-line);
+        font-size: 0.875rem;
+    }
+
+    li[data-won='1'] span:nth-child(3) {
+        color: var(--success);
+    }
+}
+
+.cg-recent__chance {
+    font-variant-numeric: tabular-nums;
+}
+
+.cg-contract__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+    gap: calc(var(--spacing) * 4);
+    align-items: start;
+}
+
+.cg-contract__sum {
+    position: sticky;
+    top: calc(var(--spacing) * 4);
+}
+
+.cg-count {
+    margin-left: auto;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.cg-case {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    padding: calc(var(--spacing) * 2);
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--case-color) 14%, var(--cs-line));
+    color: inherit;
+    text-decoration: none;
+
+    span {
+        display: grid;
+    }
+
+    small {
+        color: var(--muted);
+    }
+}
+
+.cg-case__cover,
+.cg-battle-row__cover {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: var(--radius);
+    object-fit: cover;
+}
+
+.cg-battle-rows {
+    display: grid;
+    gap: calc(var(--spacing) * 2);
+}
+
+.cg-battle-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 7rem 8rem;
+    align-items: center;
+    gap: calc(var(--spacing) * 4);
+    padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 3);
+    border-radius: calc(var(--radius) * 1.5);
+    background: var(--cs-sheet);
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+        background: var(--cs-line-up);
+    }
+
+    &[data-status='cancelled'] {
+        opacity: 0.6;
+    }
+
+    &__cases {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 1.5);
+        min-width: 0;
+        overflow: hidden;
+
+        .cg-battle-row__cover {
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+    }
+
+    &__seats {
+        display: flex;
+        gap: 4px;
+
+        img {
+            border-radius: 50%;
+        }
+
+        img.is-won {
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+    }
+
+    &__stake {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+    }
+
+    &__state {
+        color: var(--muted);
+        font-size: 0.8125rem;
+        text-align: right;
+    }
+}
+
+.cg-seat-free {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--cs-chip);
+    color: var(--muted);
+}
+
+.cg-new {
+    gap: calc(var(--spacing) * 3);
+
+    > .cases-seg {
+        justify-self: start;
+    }
+
+    &__cases {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+        gap: calc(var(--spacing) * 2);
+    }
+
+    &__case {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 3);
+        padding: calc(var(--spacing) * 2);
+        border-radius: var(--radius);
+        background: color-mix(in oklab, var(--case-color) 10%, var(--cs-line));
+    }
+
+    &__name {
+        display: grid;
+        flex: 1;
+        min-width: 0;
+
+        strong {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        small {
+            color: var(--muted);
+        }
+    }
+
+    &__count {
+        width: 4.5rem;
+    }
+}
+
+.cg-battle {
+    &__state {
+        color: var(--muted);
+    }
+
+    &__cases {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--spacing) * 2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            display: flex;
+            align-items: center;
+            gap: calc(var(--spacing) * 2);
+            padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3) calc(var(--spacing) * 1.5) calc(var(--spacing) * 1.5);
+            border-radius: var(--radius);
+            background: color-mix(in oklab, var(--case-color) 12%, var(--cs-line));
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .cg-battle-row__cover {
+            width: 2.25rem;
+            height: 2.25rem;
+        }
+    }
+
+    &__fair dd {
+        flex: 0 1 auto;
+        min-width: 0;
+        overflow: hidden;
+    }
+}
+
+.cg-seats {
+    display: grid;
+    grid-template-columns: repeat(var(--seats, 2), minmax(0, 1fr));
+    gap: calc(var(--spacing) * 3);
+}
+
+.cg-seat {
+    align-content: start;
+    gap: calc(var(--spacing) * 3);
+
+    &--won {
+        background: color-mix(in oklab, var(--accent) 10%, var(--cs-sheet));
+        box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 55%, transparent);
+    }
+
+    &__who {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--spacing) * 2);
+        min-width: 0;
+
+        img {
+            border-radius: 50%;
+        }
+    }
+
+    &__crown {
+        margin-left: auto;
+        color: var(--accent-text, var(--accent));
+        font-size: 1.25rem;
+    }
+
+    &__items {
+        display: grid;
+        gap: calc(var(--spacing) * 1.5);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__total {
+        padding-top: calc(var(--spacing) * 2);
+        font-size: 1.25rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+@media (max-width: 768px) {
+    .cg-pick,
+    .cg-contract__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cg-duel {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: calc(var(--spacing) * 4);
+        padding: calc(var(--spacing) * 4);
+
+        .cg-dial {
+            grid-row: 2;
+            grid-column: span 2;
+            justify-self: center;
+        }
+    }
+
+    .cg-seats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cg-battle-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+
+        &__stake,
+        &__state {
+            text-align: left;
+        }
+    }
+
+    .cg-contract__sum {
+        position: static;
+    }
+}
